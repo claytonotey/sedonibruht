@@ -1,0 +1,21 @@
+# Local executables
+/sedonibruht
+/sedonibruht-scout
+/sedonibruht-cuda
+/sedonibruht-opencl
+*.o
+*.obj
+*.exe
+
+# Local session data
+/scout-run/
+sedonibruht-scout_*
+sedonibruht_*.mkv
+sedonibruht_*.bmp
+sedonibruht-*.replay
+sedonibruht-navigation.history*
+sedonibruht-bookmarks.*
+sedonibruht-replay-navigation-*
+orbits-*.tmp
+.env
+.env.local

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1015">
+<meta name="spiral-app" content="sedonibruht">
+<title>Sedonibruht · Spiral</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<div id="layout">
+  <header id="mobile">
+    <button data-act="scenes" data-icon="grid">Scenes</button>
+    <strong id="smallName">Veil</strong>
+    <button data-act="freeze" class="pauseButton" title="Freeze orbits" aria-label="Freeze orbits"></button>
+    <button data-act="controls" data-icon="settings">Controls</button>
+  </header>
+  <aside id="left" aria-label="Scenes and files">
+    <div class="brand">
+      <svg width="35" height="35" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><ellipse rx="20" ry="8" transform="rotate(-26)"/><ellipse rx="20" ry="8" transform="rotate(-70)"/><ellipse rx="20" ry="8" transform="rotate(18)"/><ellipse rx="20" ry="8" transform="rotate(62)"/><circle r="2.5" stroke="none" fill="#ffe0ad"/></svg>
+      <h1>Sedonibruht</h1>
+      <button class="closeL icon" aria-label="Close scenes" data-icon="close" data-act="dismiss"></button>
+    </div>
+    <div id="catalog" class="overflow">
+      <div class="sectionline"><h2>Scenes</h2><div class="inline"><button id="back" class="icon" data-icon="undo" data-act="back" title="Previous view" aria-label="Previous view"></button><button id="forward" class="icon" data-icon="redo" data-act="forward" title="Next view" aria-label="Next view"></button></div></div>
+      <div id="tiles"></div>
+      <h2 class="caption">Desktop presets</h2>
+      <div id="presets"></div>
+    </div>
+    <div class="leftFoot">
+      <button data-act="freeze" id="stop" class="pauseButton primary"></button>
+      <div class="pair">
+        <button data-act="bookmark" data-icon="bookmark" title="Bookmark view · Ctrl D">Bookmark</button>
+        <button data-act="png" data-icon="download" id="save" title="Save PNG · Ctrl S">PNG</button>
+      </div>
+      <div class="inline support"><a id="home" hidden href="/mathpad/apps/" data-icon="back">Spiral</a><button data-icon="keyboard" data-act="keys" title="Shortcuts · ?">Shortcuts</button><button class="icon" data-icon="info" data-act="about" aria-label="About Sedonibruht" title="About Sedonibruht"></button></div>
+    </div>
+  </aside>
+  <main id="bench">
+    <div class="stage">
+      <div class="readout top">
+        <strong id="title">Veil</strong>
+        <span id="beacon"><i></i><span id="running">Preparing</span></span>
+        <span id="presetNo"></span>
+      </div>
+      <div id="viewport">
+        <canvas id="gpuCanvas" width="900" height="900" hidden aria-hidden="true"></canvas>
+        <canvas id="cpuCanvas" width="900" height="900" tabindex="0" aria-label="Sedenion orbit density. Drag to pan, right-drag to turn and scroll to zoom."></canvas>
+        <canvas id="scope" width="900" height="144" hidden aria-hidden="true"></canvas>
+        <pre id="navHud" class="hud" hidden></pre><pre class="hud" id="memHud" hidden></pre>
+        <div id="msg" role="status">Tracing orbits…</div>
+        <div id="toast" role="status" hidden></div>
+      </div>
+      <div class="readout bottom"><span id="samples">0 orbits</span><span id="throughput"></span><span id="dims">900 × 900</span><span id="fps">— Hz</span></div>
+    </div>
+    <div id="compactTips">Drag to pan · Pinch to zoom · Tap Controls to turn</div>
+  </main>
+  <aside id="right" aria-label="Explorer controls">
+    <div class="sectionline rightHead">
+      <h2>Controls</h2>
+      <button id="where" data-act="system" title="Renderer settings">Auto</button>
+      <button data-icon="collapse" class="icon collapse" data-act="clean" title="Hide both panels · \" aria-label="Hide both panels"></button>
+      <button data-icon="close" class="icon closeR" data-act="dismiss" aria-label="Close controls"></button>
+    </div>
+    <nav aria-label="Control groups" id="tabs"></nav>
+    <div class="overflow" id="settings"></div>
+    <div class="rightFoot">
+      <button data-act="reset" data-icon="reset" title="Reset current scene · Shift R">Reset scene</button>
+      <button data-act="fullscreen" data-icon="expand" title="Fullscreen · Alt Enter" aria-label="Fullscreen"></button>
+    </div>
+  </aside>
+</div>
+<button id="unhide" class="icon" data-icon="settings" data-act="clean" title="Show panels" aria-label="Show panels" hidden></button>
+<div id="shade" hidden></div>
+<input type="file" id="capture" accept=".json,application/json" hidden>
+<input type="file" id="audioInput" accept="audio/*" hidden>
+<input type="file" id="imageInput" accept="image/*" hidden>
+<input type="file" id="depthInput" accept="image/*" hidden>
+<input type="file" id="loadFile" accept=".params,.replay,.history,.json,.txt" hidden>
+<dialog id="help" aria-labelledby="helpTitle"><div class="sectionline">
+  <h2 id="helpTitle">Keyboard shortcuts</h2><button class="icon" data-act="close" data-icon="close" aria-label="Close"></button>
+</div>
+<div id="helpBody"></div></dialog>
+<noscript>Enable JavaScript to explore these orbits.</noscript>
+<script id="worker-source" type="text/plain">
+/* WORKER */
+</script>
+<script>
+/* PROGRAM */
+</script>
+</body></html>
