@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1015">
-<meta name="spiral-app" content="sedonibruht">
-<title>Sedonibruht · Spiral</title>
+<title>Sedonibruht</title>
 <style>/* CSS */</style>
 </head>
 <body>
@@ -34,7 +33,7 @@
         <button data-act="bookmark" data-icon="bookmark" title="Bookmark view · Ctrl D">Bookmark</button>
         <button data-act="png" data-icon="download" id="save" title="Save PNG · Ctrl S">PNG</button>
       </div>
-      <div class="inline support"><a id="home" hidden href="/mathpad/apps/" data-icon="back">Spiral</a><button data-icon="keyboard" data-act="keys" title="Shortcuts · ?">Shortcuts</button><button class="icon" data-icon="info" data-act="about" aria-label="About Sedonibruht" title="About Sedonibruht"></button></div>
+      <div class="inline support"><button data-icon="keyboard" data-act="keys" title="Shortcuts · ?">Shortcuts</button><button class="icon" data-icon="info" data-act="about" aria-label="About Sedonibruht" title="About Sedonibruht"></button></div>
     </div>
   </aside>
   <main id="bench">
@@ -73,7 +72,6 @@
 </div>
 <button id="unhide" class="icon" data-icon="settings" data-act="clean" title="Show panels" aria-label="Show panels" hidden></button>
 <div id="shade" hidden></div>
-<input type="file" id="capture" accept=".json,application/json" hidden>
 <input type="file" id="audioInput" accept="audio/*" hidden>
 <input type="file" id="imageInput" accept="image/*" hidden>
 <input type="file" id="depthInput" accept="image/*" hidden>

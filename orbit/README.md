@@ -1,6 +1,6 @@
 # Sedonibruht orbit step
 
-The WebGPU renderer and the standalone GPU tests use the same 16-coordinate step from `kernel.wgsl`. This operation matches the canonical twist in Sedonibruht 2.1.8 and 2.1.9.
+The WebGPU renderer and the standalone GPU tests use the same 16-coordinate step from `kernel.wgsl`. This operation matches the canonical twist in Sedonibruht 2.1.9.
 
 $$
 q' = ((q u) q)\overline{u} + c
@@ -10,7 +10,7 @@ Keep the parentheses as written. Both $q$ and $c$ may have all 16 components. Th
 
 ## Batch layout
 
-Pass a batch of independent steps to `spiral_main` in OpenCL, CUDA or WebGPU. Use 64 lanes and round the number of groups up to cover the batch.
+Pass a batch of independent steps to `orbit_step` in OpenCL, CUDA or WebGPU. Use 64 lanes and round the number of groups up to cover the batch.
 
 | Binding | Data | Length in words |
 | --- | --- | --- |
@@ -27,14 +27,14 @@ The source generator expands the Cayley–Dickson basis products with integer si
 Run these checks from the project root.
 
 ```bash
-node apps/sedonibruht/test.cjs --native sedonibruht-2.1.9.cpp
+node orbit/test.cjs --native sedonibruht-2.1.9.cpp
 ```
 
-The test compares with direct recursive multiplication, checks the generated sources, and compiles the OpenCL and CUDA expressions as host C++ alongside the original CPU step. It evaluates the scalar WGSL expressions in JS. The separate device tests use `vector.json` for actual GPU dispatches. The tolerance applies to individual steps on the test inputs. Long chaotic trajectories can diverge due to rounding.
+The test compares with direct recursive multiplication, checks the generated sources, and compiles the OpenCL and CUDA expressions as host C++ alongside the original CPU step. It evaluates the scalar WGSL expressions in JS. The browser uses `vector.json` to verify the results on a WebGPU device at startup. The tolerance applies to individual steps on the test inputs. Long chaotic trajectories can diverge due to rounding.
 
 After an intentional algebra change, rebuild and verify the generated files.
 
 ```bash
-node apps/sedonibruht/generate.cjs
-node apps/sedonibruht/test.cjs --native sedonibruht-2.1.9.cpp
+node orbit/generate.cjs
+node orbit/test.cjs --native sedonibruht-2.1.9.cpp
 ```

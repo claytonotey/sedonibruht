@@ -1,7 +1,7 @@
 /* Sedonibruht — progressive orbit-density worker.
    Pack components [0, 1, 4, 5, 10, 11, 14, 15]. This set is XOR-closed.
    It includes both e4 and e15 of the annihilator pair for e1+e10.
-   Same Cayley–Dickson signs and parentheses as the 2.1.8 desktop kernel,
+   Same Cayley–Dickson signs and parentheses as the 2.1.9 desktop kernel,
    with JS double arithmetic and a finite viewing horizon. */
 'use strict';
 /* GEOMETRY */

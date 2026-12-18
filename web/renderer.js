@@ -295,7 +295,7 @@ class OrbitGPU {
   }
   async init(code){
     const d=this.d;
-    const module=await SpiralGPU.shader(d,code,'Sedenion renderer');
+    const module=await OrbitDevice.shader(d,code,'Sedenion renderer');
     await Promise.all(this.defs.map(async ([entry])=>{
       this.pipes[entry]=entry==='present'?await d.createRenderPipelineAsync({
         label:'Orbit density',layout:'auto',vertex:{module,entryPoint:'fullscreen'},

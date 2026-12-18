@@ -1,6 +1,6 @@
 # Local sound input
 
-Select a microphone or open a local audio file in the audio controls. Microphone access starts only when requested. It needs browser permission and a secure origin such as your HTTPS Spiral host or localhost. The microphone connects only to the analysis tap. Only selected files play through the speakers. Stop releases the microphone, player and audio context. No samples are uploaded.
+Select a microphone or open a local audio file in the audio controls. Microphone access starts only when requested. It needs browser permission and a secure origin such as an HTTPS server or localhost. The microphone connects only to the analysis tap. Only selected files play through the speakers. Stop releases the microphone, player and audio context. No samples are uploaded.
 
 Enable audio color to modulate the current rendering, or enable the spectrogram independently. Switching profiles and changing softness leave the orbit history intact. The chart shows the last 45 seconds at 20 columns per second. Toggle notes to switch between 108 pitches and nine octave groups. The displayed note is the largest analysis bin and may be a harmonic.
 

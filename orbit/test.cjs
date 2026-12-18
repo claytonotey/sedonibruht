@@ -90,12 +90,12 @@ static unsigned get_global_id(unsigned){return blockIdx.x*64+threadIdx.x;}
 #define __global__
 #define __global
 #define __kernel
-#define spiral_main stepCUDA
+#define orbit_step stepCUDA
 #include "kernel.cu"
-#undef spiral_main
-#define spiral_main stepCL
+#undef orbit_step
+#define orbit_step stepCL
 #include "kernel.cl"
-#undef spiral_main
+#undef orbit_step
 ${original}
 int main(){
   constexpr unsigned rows=${tests.length};

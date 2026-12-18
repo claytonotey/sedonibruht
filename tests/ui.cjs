@@ -43,7 +43,7 @@ run(app);
 assert.equal($('where').textContent,'CPU');
 assert.deepEqual([messages[0].width,messages[0].height,messages[0].hz],[900,900,20]);
 for(const a of actions)assert(app.includes("case '"+a+"'"),'No handler for '+a);
-for(const id of ['loadFile','imageInput','depthInput','audioInput','capture'])
+for(const id of ['loadFile','imageInput','depthInput','audioInput'])
   assert.equal(typeof $(id).onchange,'function','Missing input binding for '+id);
 const press=(key,flags={})=>events.keydown({key,code:'',target:body,preventDefault(){},...flags});
 for(let i=1;i<=8;i++){

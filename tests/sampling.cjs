@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const {Flight}=require('../web/geometry.js');
 const read=k=>fs.readFileSync(require.resolve('../web/'+k),'utf8');
 const shared=read('renderer.js').split('// END_SHARED_SAMPLING')[0];
-const src=read('cpu.in.js').replace('/* GEOMETRY */',()=>[read('geometry.js'),read('colour.js'),shared,read('../apps/sedonibruht/step.js')].join('\n'));
+const src=read('cpu.in.js').replace('/* GEOMETRY */',()=>[read('geometry.js'),read('colour.js'),shared,read('../orbit/step.js')].join('\n'));
 const M={};new Function('module',src)(M);
 const {reset,paint,accumulate,OrbitSeeds}=M.exports;
 const cfg={...Flight.defaults(),width:136,height:136,depth:0,domain:0,renderOrder:3};

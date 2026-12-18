@@ -1,4 +1,4 @@
-// Sedonibruht 2.1.9. Sedenion orbit-density explorer, derived from Buddabruht 1.2.2.
+// Sedonibruht 2.1.9. Sedenion orbit-density explorer.
 // NVIDIA + images: nvcc -x cu -std=c++17 -O3 -arch=native -DUSE_IMAGE --forward-unknown-to-host-compiler -Xcompiler=-O3,-march=native,-pthread,-ffp-contract=fast sedonibruht-2.1.9.cpp -o sedonibruht $(pkg-config --cflags --libs sdl2 MagickWand)
 // Run: ./sedonibruht --cuda [--cache-dir PATH] [--record-dir PATH]
 // CUDA uses GPU-resident OpenGL presentation when the SDL renderer shares the

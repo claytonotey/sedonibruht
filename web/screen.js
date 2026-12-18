@@ -2,12 +2,11 @@
 const $=id=>document.getElementById(id),all=selector=>document.querySelectorAll(selector);
 const canvas=$('cpuCanvas'),gpuCanvas=$('gpuCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const SIZE=900,HZ=20;
-let accelerator=null,executor=null,deviceSession=0,deviceRef=null,worker=null,failed=false;
+let accelerator=null,deviceSession=0,deviceRef=null,worker=null,failed=false;
 let id=0,pendingDraw=0,pendingColor=0,reverse=-1,lastFrame=null;
 let lastStats=0,frameCount=0,orbitCount=0,lastTime=0;
 const images={image:null,depth:null},imageNames={image:'',depth:''};
 const defaultInfo='Fixed 900 × 900 grid, targeting 20 Hz.';
-if(location.pathname.includes('/mathpad/sedonibruht/')&&location.protocol!=='file:')$('home').hidden=false;
 function resetSizing(){
   lastStats=frameCount=orbitCount=lastTime=0;lastFrame=null;
   $('fps').textContent='— Hz';$('throughput').textContent='';

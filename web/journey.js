@@ -1,4 +1,4 @@
-// Sedonibruht Web 2.0.0. No network calls. View snapshots contain only
+// Sedonibruht Web 2.0.1. No network calls. View snapshots contain only
 // parameter values, never image pixels, audio, device handles or file paths.
 'use strict';
 const OrbitJourney=(()=>{

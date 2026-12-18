@@ -76,9 +76,9 @@ function makePanels(){
     section('Readouts',toggle('navVisible','Navigation HUD','H')+toggle('memVisible','Memory HUD','M')+
       select('hudPage','HUD detail',['Position','Orientation','Orbit settings'],'I')+
       '<div class="note" id="stats"></div>')+
-    section('WebGPU checks',btn('checks','Test five kernels','','','test')+pair(btn('retry','Retry WebGPU','','','retry'),btn('capture','Galaxy file','','','replay'))+
+    section('WebGPU orbit check',pair(btn('checks','Test orbit step','','','test'),btn('retry','Retry WebGPU','','','retry'))+
       '<div id="report" role="status"></div>')+
-    section('Sedonibruht',pair(btn('about','About','info'),btn('keys','Shortcuts','keyboard'))+'<a id="source" download="sedonibruht-2.1.9.cpp" hidden>Desktop source · 2.1.9</a>');
+    section('Sedonibruht',pair(btn('about','About','info'),btn('keys','Shortcuts','keyboard')));
   const orbit=
     section('Sampling',select('plane','Parameter plane',arr.planes,'3')+select('domain','Seed domain',['Rectangle','Disk','Classic disk','Camera potential','Image'],'8')+
       pair(select('depth','Orbit steps',[84,128,256,512]),select('radiusIndex','Radius',[2,4,8],'7'))+

@@ -1,12 +1,12 @@
 # Sedonibruht
 
-Explore the density of twisted sedenion orbits. The desktop viewer is one C++17 file. The browser edition runs locally from a self-contained HTML file, including when served from Spiral.
+Explore the density of twisted sedenion orbits. The desktop viewer is one C++17 file. The browser edition runs locally from a self-contained HTML file.
 
 ![A projection of the Veil preset](docs/veil.webp)
 
-## Sedonibruht Web 2.0.0
+## Sedonibruht Web 2.0.1
 
-Open [web/index.html](web/index.html) in a browser. The page contains the program, shader code, CPU worker and thumbnails. On Spiral the same file runs in your browser. HTTPS or localhost enables WebGPU and microphone permission in supported browsers. **System** shows which renderer is running and why it fell back to the CPU, if applicable.
+Open [web/index.html](web/index.html) in a browser. The page contains the program, shader code, CPU worker and thumbnails. HTTPS or localhost enables WebGPU and microphone permission in supported browsers. **System** shows which renderer is running and why it fell back to the CPU, if applicable.
 
 Every device renders a **900 × 900** square. The page scales it to fit the available space. Resizing, fullscreen, zooming the page or changing pixel density leaves the grid and accumulated image intact. PNG export is always 900 × 900.
 
@@ -45,50 +45,19 @@ make cuda && ./sedonibruht-cuda --cuda --record=false
 make cpu && ./sedonibruht --cpu --record=false
 ```
 
-## What runs on each backend
+## Orbit calculation
 
-The browser traces the 16-coordinate recurrence, replays qualifying trajectories into atomic histograms, smooths the density, estimates exposure and draws the image on the GPU. One frame is submitted at a time. The CPU worker uses a reduced coordinate set when the chosen plane and twist stay inside it. Both paths render a finite-horizon estimate. Use System to test the shared kernels with reference vectors.
+The browser samples a 16-dimensional sedenion recurrence. Each visit to a point on the screen adds weight to a histogram. The renderer smooths this density estimate and adjusts exposure as more orbits arrive. For the exact multiplication order, see the [orbit equations and kernel tests](orbit/README.md).
 
-The following computational stages have WebGPU, OpenCL and CUDA implementations. The other applications keep their own controls and execution loops. Their optional patches target the versions shown and are included under `apps/`. Each linked guide includes integration commands.
-
-| Project | Shared stage | Native integration |
-| --- | --- | --- |
-| [Sedonibruht 2.1.9](apps/sedonibruht/README.md) | Canonical twist in 16 coordinates | Original optimized desktop backends and a shared reference for the browser recurrence |
-| [SBSMS Live 1.2.0](apps/sbsms/README.md) | Mixed 512, 1024 and 2048 point forward FFTs | Optional analysis bank patch. Tracking and synthesis stay on the CPU. |
-| [ReelSort 2.2.6](apps/reelsort/README.md) | Confidence-weighted translation and frame interpolation | Optional compositor patch. Motion estimation, rotation and decode stay in ReelSort. |
-| [Galaxy 0.12.4](apps/galaxy/README.md) | Softened near interactions and [orders 3–5 multipole-to-local translation](apps/galaxy/m2l/README.md) | Capture and replay on real interaction lists. The live tree and simulation still need CUDA. |
-
-### Reuse a kernel
-
-The three implementations of each stage agree on buffer layouts, workgroup size and numerical tolerances. Each uses separate input, output and configuration buffers. No native device handle crosses into browser code. Use the [native C++17 executor](native/README.md) for OpenCL or CUDA, or include these classic scripts from the repository root for WebGPU.
-
-```html
-<script src="web/compute.js"></script>
-<script src="web/registry.js"></script>
-<script type="module">
-  const {device} = await SpiralGPU.connect();
-  const gpu = new SpiralGPU.Executor(device, kernelRegistry);
-  for (const name of Object.keys(kernelRegistry)) {
-    console.log(name, await gpu.verify(name));
-  }
-</script>
-```
-
-Use `gpu.run(name, inputFloat32, outputCount, configUint32, groups)` with the per-application packet helpers for host arrays. Use `await gpu.encode(name, encoder, srcBuffer, dstBuffer, cfgBuffer, groups)` to keep data in device buffers across passes. The caller submits the command buffer. See [web/compute.js](web/compute.js).
+At startup the WebGPU renderer compares six orbit steps with precomputed results. **System → Test orbit step** repeats the check on the current device and displays the maximum error across 96 coordinates. If WebGPU is unavailable or fails its startup check, a CPU worker renders the same view.
 
 ## Build and test
 
-From the repository root, use Node.js 20 or newer, Bash and a C++17 compiler. There are no npm dependencies.
+Run the following commands from the repository root with Bash, a C++17 compiler and Node.js 20 or newer. No npm packages are required.
 
 ```bash
-node web/pack.mjs       # Regenerate index.html, engine.js and registry.js
-bash test.sh            # Host references, simulated drivers and native self-tests
-bash native/check.sh opencl
-bash native/check.sh cuda
+node web/pack.mjs   # Rebuild web/index.html and the CPU worker
+bash test.sh        # Check browser and desktop calculations, controls and saved views
 ```
 
-The last two commands require the selected GPU runtime. Run either independently. In the browser, choose **System → Test five kernels** to compare 1,212 output values against the same reference data. Appending `?checks` to the page URL runs the checks at startup. **Galaxy file** accepts a local JSON diagnostic from the Galaxy capture patch. The page never uploads the file.
-
-Host tests include the generated orbit arithmetic, packed inputs, rendering controls, and CPU execution of both native kernel source bodies. They cannot verify GPU shader compilation or sustained performance. Tests in this release were run on the host and CPU browser fallback. Hardware checks are included for the target machine.
-
-The Galaxy routines adapt Jens Stücker's JZ-FMM. See the [upstream MIT notice](apps/galaxy/LICENSE-JZ-FMM).
+The host tests check generated kernel arithmetic, simulated GPU commands and the desktop CPU implementation. To run on a GPU, follow the [OpenCL or CUDA instructions](docs/native.md) or open the browser's System panel.

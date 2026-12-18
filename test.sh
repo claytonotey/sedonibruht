@@ -12,13 +12,7 @@ node tests/ui.cjs
 node tests/audio.cjs
 node tests/colour.cjs
 node tests/sampling.cjs
-node apps/sedonibruht/test.cjs --native sedonibruht-2.1.9.cpp
-node apps/sbsms/test.cjs
-"$cxx" -std=c++17 -O2 -pthread apps/sbsms/test.cpp -o "$tmp/fft"
-"$tmp/fft"
-bash apps/reelsort/check.sh
-bash apps/galaxy/check.sh
-bash native/check.sh mock
+node orbit/test.cjs --native sedonibruht-2.1.9.cpp
 "$cxx" -std=c++17 -pthread -O2 -DSEDONIBRUHT_NO_SDL sedonibruht-2.1.9.cpp -o "$tmp/scout"
 node tests/flight.cjs --scout "$tmp/scout"
 node tests/journey.cjs "$tmp/scout"

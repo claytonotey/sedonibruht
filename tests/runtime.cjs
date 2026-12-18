@@ -4,10 +4,10 @@ const fs=require('node:fs'),vm=require('node:vm');
 const {chooseBatch}=require('../web/renderer.js');
 const {orbitGeometry}=require('../web/geometry.js');
 const {reset,accumulate,paint}=require('../web/engine.js');
-const SpiralGPU=require('../web/compute.js');
+const OrbitDevice=require('../web/compute.js');
 const text=file=>fs.readFileSync(require.resolve('../web/'+file),'utf8');
 const page=text('index.html');
-assert(page.includes(text('engine.js'))&&page.includes(text('registry.js')));
+assert(page.includes(text('engine.js')));
 assert(page.includes(text('controller.js'))&&page.includes(text('renderer.js')));
 assert(!/\bsrc\s*=\s*["'](?:https?:)?\/\//i.test(page));
 for(const steps of [84,128,256,512]){
@@ -35,21 +35,45 @@ console.log('Display bounds, sample budgets, 56 plane/direction combinations and
 async function run(){
   // Verify the host side of rendering and command encoding. No GPU
   // instructions are evaluated in this section.
-  const registry=vm.runInNewContext(text('registry.js')+'\nkernelRegistry');
-  const verify=new SpiralGPU.Executor(null,registry);
-  let count=0;
-  for(const [key,entry] of Object.entries(registry)){
-    const v=entry.vector;
-    verify.run=async(name,src,len,cfg,n)=>{
-      assert.equal(name,key);assert.equal(src.length,v.src.length);assert.equal(len,v.expected.length);
-      assert.equal(cfg.length,v.cfg.length);assert.equal(n,v.groups);
-      return Float32Array.from(v.expected);
-    };
-    count+=(await verify.verify(key)).count;
-    verify.run=async()=>Float32Array.of(NaN);
-    await assert.rejects(verify.verify(key),/differs at/);
-  }
-  assert.equal(count,1212);
+  const code=text('../orbit/kernel.wgsl');
+  const vector=JSON.parse(text('../orbit/vector.json'));
+  assert(page.includes('const orbitCode='+JSON.stringify(code)));
+  assert(page.includes('const orbitVector='+JSON.stringify(vector)));
+  const answer=Float32Array.from(vector.expected);
+  const outputs=[],sent=[];
+  let disposed=0;
+  const testDevice={
+    pushErrorScope(){},popErrorScope:async()=>null,
+    createShaderModule(spec){assert.equal(spec.code,code);return {}},
+    createComputePipelineAsync:async({compute})=>{
+      assert.equal(compute.entryPoint,'orbit_step');
+      assert(code.includes('fn '+compute.entryPoint+'('));
+      return {getBindGroupLayout:()=>({})};
+    },
+    createBuffer({size}){
+      return {size,destroy(){disposed++},mapAsync:async()=>{},unmap(){},getMappedRange(){return answer.buffer}};
+    },
+    createBindGroup({entries}){
+      assert.deepEqual(entries.map(x=>x.resource.buffer.size),[vector.src.length*4,answer.byteLength,vector.cfg.length*4]);
+      return {};
+    },
+    createCommandEncoder(){return {
+      beginComputePass(){return {setPipeline(){},setBindGroup(){},dispatchWorkgroups(n){outputs.push(n)},end(){}}},
+      copyBufferToBuffer(a,b,c,d,n){assert.equal(n,answer.byteLength)},finish(){}
+    }},
+    queue:{writeBuffer(b,offset,data){sent.push(Array.from(data))},submit(){}}
+  };
+  global.GPUBufferUsage={STORAGE:1,COPY_DST:2,COPY_SRC:4,MAP_READ:8};
+  global.GPUMapMode={READ:1};
+  const info=await OrbitDevice.verify(testDevice,code,vector);
+  assert.equal(info.count,96);
+  assert.deepEqual(sent,[Array.from(Float32Array.from(vector.src)),vector.cfg]);
+  assert.deepEqual(outputs,[vector.groups]);
+  answer[1]=NaN;
+  await assert.rejects(OrbitDevice.verify(testDevice,code,vector),/differs at/);
+  assert.equal(disposed,8);
+  delete global.GPUBufferUsage;
+  delete global.GPUMapMode;
   const dispatched=[],bindings=[],frames=[];
   const pipeline={getBindGroupLayout:()=>({})};
   const device={
@@ -64,7 +88,7 @@ async function run(){
     queue:{writeBuffer(b,offset,data){assert.equal(b.size,data.byteLength);assert([16,1136].includes(b.size))},submit(){},async onSubmittedWorkDone(){}}
   };
   const canvas={getContext:()=>({configure(){},unconfigure(){},getCurrentTexture:()=>({createView:()=>({})})})};
-  const ctx={OrbitColour:require('../web/colour.js'),SpiralGPU,performance,clearTimeout,navigator:{gpu:{getPreferredCanvasFormat:()=>'rgba8unorm'}},
+  const ctx={OrbitColour:require('../web/colour.js'),OrbitDevice,performance,clearTimeout,navigator:{gpu:{getPreferredCanvasFormat:()=>'rgba8unorm'}},
     document:{hidden:false},GPUBufferUsage:{UNIFORM:1,STORAGE:2,COPY_DST:4},orbitGeometry,orbitPalettes:{lagoon:Array(5).fill([1,2,3])}};
   const GPU=vm.runInNewContext(text('renderer.js')+'\nOrbitGPU',ctx);
   const gpu=new GPU(device,canvas,x=>frames.push(x),assert.fail);
@@ -76,7 +100,7 @@ async function run(){
   gpu.postMessage({id:10,type:'recolor',palette:'lagoon'});await gpu.draw();
   assert.equal(frames.length,2);assert.equal(frames[1].samples,4096);assert.equal(dispatched.length,5);
   gpu.stop();assert(gpu.dead);
-  console.log('WebGPU mock covered all five packet layouts, reference comparison and rendering commands.');
+  console.log('WebGPU mock covered the orbit step, reference comparison and rendering commands.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
 for(const name of ['gpuCanvas','cpuCanvas'])assert(page.includes('id="'+name+'" width="900" height="900"'));

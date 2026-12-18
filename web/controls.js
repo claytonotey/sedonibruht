@@ -117,7 +117,7 @@ const shortcuts=[
 ];
 function help(about){
   releaseInputs();
-  $('helpTitle').textContent=about?'Sedonibruht · Web 2.0.0':'Keyboard shortcuts';
+  $('helpTitle').textContent=about?'Sedonibruht · Web 2.0.1':'Keyboard shortcuts';
   $('helpBody').innerHTML=about?
     '<p>Each curve is built from orbits in a sixteen-dimensional number system. Bright places collect more visits. Let a scene settle, then freeze it and turn the camera.</p><p class="formula">q′ = ((q u) q) <span style="text-decoration:overline">u</span> + c</p><p>At zero twist this becomes q² + c. Twist changes the multiplier u. The initial point q₀ and the sampling plane for c live in Orbits.</p><p>The square stays at 900 × 900. Your browser runs the calculation locally using WebGPU or the CPU worker. The desktop version has a larger orbit cache and different sampling and color normalization.</p><p>Studio saves views, replays and silent video. Your source images and sound stay on this device. Use System for hardware checks.</p>':
     '<p class="note">The side panels include alternatives for keys reserved by your browser. Press Tab to navigate controls. When the image has focus, Tab cycles the control groups.</p>'+shortcuts.map(([t,rows])=>'<h3>'+t+'</h3><div class="legend">'+rows.map(([a,b])=>'<span>'+a+'</span><span>'+b+'</span>').join('')+'</div>').join('');
@@ -138,9 +138,8 @@ async function perform(a){
         else{document.body.classList.toggle('clean');drawer()}
         break;
       case 'system':showPanel(a,true);break;
-      case 'checks':await checkKernels();break;
+      case 'checks':await checkOrbit();break;
       case 'retry':$('device').value='auto';$('device').onchange();break;
-      case 'capture':$('capture').click();break;
       case 'freeze':freeze();break;
       case 'png':screenshot();break;
       case 'viewMode':case 'twistMode':setField('twistMode',a==='twistMode');break;
